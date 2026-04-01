@@ -1,0 +1,42 @@
+.home-container {
+  height: 100vh;
+  width: 100%;
+  background-image: url("https://images.unsplash.com/photo-1581090700227-4c4f50a85a67");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.overlay {
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-content {
+  text-align: center;
+  color: white;
+}
+
+.home-content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.login-btn {
+  padding: 12px 30px;
+  background-color: #2ecc71;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.login-btn:hover {
+  background-color: #27ae60;
+}
