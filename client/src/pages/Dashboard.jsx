@@ -8,15 +8,15 @@ function Dashboard() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        axios.get("http://localhost:5000/earthquakes")
+        axios.get("http://localhost:5000/disasters")
             .then(res => setData(res.data))
             .catch(err => console.log(err));
     }, []);
     const calculatePriority = (magnitude) => {
-    if (magnitude >= 7) return "High";
-    if (magnitude >= 5) return "Medium";
-    return "Low";
-};
+        if (magnitude >= 7) return "High";
+        if (magnitude >= 5) return "Medium";
+        return "Low";
+    };
 
     return (
         <div className="dashboard">
@@ -26,8 +26,8 @@ function Dashboard() {
                 <div className="logo">Disaster Relief</div>
 
                 <ul className="nav-links">
-                    <li onClick={()=>{navigate("/dashboard")}}>Home</li>
-                    <li onClick={()=>{
+                    <li onClick={() => { navigate("/dashboard") }}>Home</li>
+                    <li onClick={() => {
                         navigate("/geo")
                     }}>Geo Image</li>
                     <li>Resource Allocation</li>
@@ -43,9 +43,11 @@ function Dashboard() {
                     <thead>
                         <tr>
                             <th>Place</th>
+                            <th>year</th>
                             <th>Magnitude</th>
-                            <th>Time</th>
-                            <th>Alert</th>
+                            <th>type</th>
+                            <th>Total affected</th>
+                            <th>Total deaths</th>
                             <th>Latitude</th>
                             <th>Longitude</th>
                         </tr>
@@ -53,10 +55,12 @@ function Dashboard() {
                     <tbody>
                         {data.map((item, index) => (
                             <tr key={index}>
-                                <td>{item.place}</td>
+                                <td>{item.country}</td>
+                                <td>{item.year}</td>
                                 <td>{item.magnitude}</td>
-                                <td>{item.time}</td>
-                                <td>{item.alert}</td>
+                                <td>{item.disaster_type}</td>
+                                <td>{item.total_affected}</td>
+                                <td>{item.total_deaths}</td>
                                 <td>{item.latitude}</td>
                                 <td>{item.longitude}</td>
                             </tr>
